@@ -17,17 +17,36 @@
       align-items: flex-start;
     }
 
-    /* Sidebar TOC */
+    /* Jumping to a section lands its heading below the sticky nav bar (64px), not under it. */
+    html { scroll-padding-top: 80px; }
+
+    /* Sidebar TOC. Never taller than the window: the title stays put and the list scrolls inside the
+       panel, so the last sections (7 AI Agents) are always reachable on a laptop screen. */
     .toc {
       width: 240px;
       flex-shrink: 0;
       position: sticky;
       top: 80px;
+      max-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 20px;
     }
+    .toc > ul {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      margin-right: -12px;
+      padding-right: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .toc > ul::-webkit-scrollbar { width: 6px; }
+    .toc > ul::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
     .toc-title {
       font-size: 11px;
@@ -318,7 +337,8 @@
     /* Responsive */
     @media (max-width: 900px) {
       .manual-layout { flex-direction: column; padding: 24px 16px; }
-      .toc { width: 100%; position: static; }
+      .toc { width: 100%; position: static; max-height: none; }
+      .toc > ul { overflow: visible; margin-right: 0; padding-right: 0; }
       .ui-grid { grid-template-columns: 1fr; }
     }
 
