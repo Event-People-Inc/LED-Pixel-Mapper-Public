@@ -20,7 +20,7 @@ LED Pixel Mapper (LPM) is a comprehensive software solution designed to streamli
 * **Undo could reach into the previous file** — After opening or starting a project, Ctrl+Z could bring back the canvas you had open before, and saving then wrote it over the file you had just opened. Opening or starting a project now clears the undo history.
 * **Licence checks were hardened** — A failed licence check no longer counts as Pro, and a packaged app can no longer be talked into acting as a development build.
 * **Changing a colour did not mark the project unsaved** — so closing without saving lost it. Fixed for single and group recolours.
-* **Preferences fits the screen** — The dialog scrolls between a pinned title and Save button, so it can no longer run off the bottom of a small screen.
+* **Every dialog fits the screen** — Preferences, and fourteen other dialogs from the unsaved-changes prompt to licence activation, could grow taller than a small screen with their buttons cut off. They now scroll within the window.
 
 ---
 
