@@ -2543,7 +2543,8 @@
           <tr>
             <td><strong>Canvases</strong></td>
             <td>
-              Add canvases and switch between them; <strong>resize</strong> a canvas — tiles keep their
+              Add canvases and switch between them; <strong>duplicate</strong> a canvas with everything on it;
+              <strong>resize</strong> a canvas — tiles keep their
               positions, exactly as when you resize it yourself, and the agent is told which walls end up past
               the edge — or size it to fit its tiles; set bit depth and frame rate.
             </td>
@@ -2551,21 +2552,37 @@
           <tr>
             <td><strong>Panels &amp; walls</strong></td>
             <td>
-              Search the panel library; add a panel type from the library or a custom size; add, rename and
-              delete walls; place blocks of tiles; move, rotate and delete tiles.
+              Search the panel library; add a panel type from the library or a custom size; add and delete
+              walls; <strong>duplicate a wall</strong> (its panels, placed beside the original); place blocks
+              of tiles; move, rotate and delete tiles.
             </td>
           </tr>
           <tr>
             <td><strong>Processors &amp; data</strong></td>
             <td>
               Search the processor library and add processors; point a port at a wall; route tiles onto a port
-              in a chosen order; clear a port; <strong>auto-route</strong> one port in a snake pattern
-              (stopping at its capacity) or a whole wall across as many ports as it takes.
+              in a chosen order; <strong>edit a route</strong> — reorder, insert or drop tiles, reverse it, or
+              move the whole chain to another port; clear a port; <strong>auto-route</strong> one port in a
+              snake pattern (stopping at its capacity) or a whole wall across as many ports as it takes.
             </td>
           </tr>
           <tr>
             <td><strong>Power</strong></td>
-            <td>Add circuits, and <strong>Socas</strong> with their six circuits; route tiles onto a circuit; split it with a <strong>twofer</strong> (a twofer on a twofer too) and set its connector type; clear it.</td>
+            <td>
+              Add circuits, and <strong>Socas</strong> with their six circuits; route tiles onto a circuit and
+              <strong>edit the route</strong> the same ways as a data route; split it with a
+              <strong>twofer</strong> (a twofer on a twofer too) and set its connector type; take tiles off
+              data or power; clear a circuit.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Names &amp; folders</strong></td>
+            <td>
+              Name processors as they are added, and <strong>rename</strong> canvases, walls, processors, ports,
+              circuits, Socas and folders. Make <strong>circuit and processor folders</strong>, nest them, and
+              move things in and out. A circuit folder can carry a <strong>distro</strong> (single or three
+              phase, with an amp rating): the agent reads its load, and is warned when it is over.
+            </td>
           </tr>
           <tr>
             <td><strong>Checks &amp; output</strong></td>
@@ -2579,8 +2596,8 @@
       </table>
       <p>
         <strong>Not available to an agent yet</strong> — do these yourself: redundancy (the Brompton
-        wizard and processor or port pairing), twofers, processor and circuit groups, renaming ports and
-        circuits, annotations, the Pixel Map Editor, EDID and the Tearing Test.
+        wizard and processor or port pairing), colours, annotations, placed expander boxes, the Pixel Map
+        Editor, EDID and the Tearing Test.
       </p>
 
       <h3 id="ai-security">7.6 Security &amp; Privacy</h3>
