@@ -216,6 +216,21 @@
       line-height: 1.5;
     }
 
+    /* Config / command snippets (7.0 AI Agents) */
+    .manual-section pre.config {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin: 12px 0 16px;
+      font-family: monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
     /* Shortcut table */
     .shortcut-table {
       width: 100%;
@@ -335,7 +350,7 @@
   <p class="section-label" style="text-align:center;">Documentation</p>
   <h1 style="font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 12px;">Comprehensive Technical Reference Manual</h1>
   <p style="max-width: 560px; margin: 0 auto; font-size: 16px; color: var(--text-secondary);">
-    Version 1.8.2 — Step-by-step instructions for setup, data routing, power distribution, redundancy, and exports.
+    Version 1.9.0 — Step-by-step instructions for setup, data routing, power distribution, redundancy, and exports.
   </p>
 </div>
 
@@ -368,6 +383,7 @@
           <li><a href="#auto-router">2.5 Auto Router</a></li>
           <li><a href="#replace-processor">2.6 Replacing a Processor</a></li>
           <li><a href="#processor-groups">2.7 Processor Groups</a></li>
+          <li><a href="#multi-select">2.8 Selecting Several Ports &amp; Circuits</a></li>
         </ul>
       </li>
       <li>
@@ -412,6 +428,19 @@
           <li><a href="#sc-routing">6.4 Routing</a></li>
           <li><a href="#sc-canvas">6.5 Canvas Navigation</a></li>
           <li><a href="#sc-editing">6.6 Naming &amp; Dialogs</a></li>
+          <li><a href="#sc-mac">6.7 Mac Menu Bar</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#ai-agents">7.0 AI Agents</a>
+        <ul class="toc-sub">
+          <li><a href="#ai-enable">7.1 Turning It On</a></li>
+          <li><a href="#ai-connect">7.2 Connecting Your AI App</a></li>
+          <li><a href="#ai-local">7.3 Local AI</a></li>
+          <li><a href="#ai-working">7.4 Working With an Agent</a></li>
+          <li><a href="#ai-tools">7.5 What an Agent Can Do</a></li>
+          <li><a href="#ai-security">7.6 Security &amp; Privacy</a></li>
+          <li><a href="#ai-troubleshooting">7.7 Troubleshooting</a></li>
         </ul>
       </li>
     </ul>
@@ -608,7 +637,8 @@
 
       <h3 id="preferences">1.5 Global Preferences</h3>
       <p>
-        The Preferences menu applies project-wide settings that follow you across every project you open:
+        The Preferences menu applies project-wide settings that follow you across every project you open.
+        On a Mac it also opens from <strong>LED Pixel Mapper ▸ Settings…</strong> (<kbd>⌘</kbd>+<kbd>,</kbd>).
       </p>
       <ul>
         <li><strong>Theme:</strong> Toggle between Dark and Light mode.</li>
@@ -638,6 +668,12 @@
           applying one figure at every rate. Both are off by default and neither can ever
           <em>reduce</em> a port's capacity.
         </li>
+        <li>
+          <strong>AI agents</strong> <span class="badge-pro">Pro</span>: <strong>Allow AI agents</strong>
+          lets an AI assistant on this computer build in LED Pixel Mapper, and <strong>Connect an AI
+          app</strong> gives you the setup to copy into it. Off by default — see
+          <a href="#ai-agents">7.0 AI Agents</a>.
+        </li>
       </ul>
       <div class="callout warn">
         <span class="callout-icon">⚠️</span>
@@ -660,7 +696,13 @@
         redundancy, names and colours. Actions that touch several things at once are a
         <strong>single</strong> undo rather than one per change: finishing the Brompton wizard, swapping
         a processor, deleting a panel and its tiles, or renaming a Soca and its six circuits each
-        reverse in one keystroke.
+        reverse in one keystroke. On a Mac, use <kbd>⌘</kbd>+<kbd>Z</kbd>.
+      </p>
+      <p>
+        <strong>Undo stays inside the file you are working on.</strong> Opening a project or starting a
+        new one clears the undo history, so <kbd>Ctrl</kbd>+<kbd>Z</kbd> can never bring back the canvas
+        from the file you had open before — which, before 1.9, could then be saved over the file you had
+        just opened.
       </p>
       <p>
         <strong>Deleting anything asks first.</strong> Walls, canvases, circuits, Socas, circuit groups,
@@ -896,20 +938,6 @@
           would be lost. One <kbd>Ctrl</kbd>+<kbd>Z</kbd> reverses the entire swap.
         </div>
       </div>
-    </section>
-
-
-    <!-- 3.0 Power Distribution (Circuit Mode) -->
-    <section class="manual-section" id="power">
-      <div class="section-header-row">
-        <span class="section-badge">3</span>
-        <h2 style="margin-bottom:0;">Power Distribution (Circuit Mode)</h2>
-      </div>
-
-      <p>
-        The <strong>Circuit Tab</strong> transitions the software from data topography to electrical load
-        management, ensuring that power draw remains within safe operational limits.
-      </p>
 
       <h3 id="processor-groups">2.7 Processor Groups</h3>
       <p>
@@ -944,6 +972,57 @@
           full path, e.g. <kbd>FOH Rack / Upper</kbd>.</li>
         <li>The <strong>Data Flow Map</strong> legend names the group each port's processor sits in.</li>
       </ul>
+
+      <h3 id="multi-select">2.8 Selecting Several Ports &amp; Circuits</h3>
+      <p>
+        Ports in the Routing panel and circuits in the Circuit panel select the way files do in any other
+        program:
+      </p>
+      <table class="shortcut-table">
+        <thead>
+          <tr><th>Click</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Click</td>
+            <td>Select just that one, and drop any group that was highlighted.</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> + click<br>(<kbd>⌘</kbd> + click on a Mac)</td>
+            <td>Add or remove one, leaving the rest of the group alone.</td>
+          </tr>
+          <tr>
+            <td><kbd>Shift</kbd> + click</td>
+            <td>Select everything between the last one you clicked and this one.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        A Shift range follows the order the rows appear <strong>on screen</strong>, so in a filtered,
+        sorted or grouped list it covers what you can actually see. Hold Shift and click again to stretch
+        or shrink the same range rather than starting a new one. These clicks only change the selection —
+        they never start routing or assign a port to a wall. The ✕ on the selection bar clears it.
+      </p>
+      <p>
+        <strong>Recolour a whole group at once.</strong> With more than one port or circuit selected, the
+        selection bar shows the colour palette. Click a colour and every selected item takes it — as a
+        single undo step, and the same colour on all of them whatever they were before.
+      </p>
+
+    </section>
+
+
+    <!-- 3.0 Power Distribution (Circuit Mode) -->
+    <section class="manual-section" id="power">
+      <div class="section-header-row">
+        <span class="section-badge">3</span>
+        <h2 style="margin-bottom:0;">Power Distribution (Circuit Mode)</h2>
+      </div>
+
+      <p>
+        The <strong>Circuit Tab</strong> transitions the software from data topography to electrical load
+        management, ensuring that power draw remains within safe operational limits.
+      </p>
 
       <h3 id="circuit-gen">3.1 Circuit Generation</h3>
       <p>Power infrastructure is added via the right-hand panel:</p>
@@ -1316,9 +1395,12 @@
         <li>
           <strong>Data Flow &amp; Power Flow Maps:</strong> Crucial schematics for field deployment,
           available in Dark, Light, or Schematic (black-and-white technical) style. These maps can be
-          watermarked with "Front View" or "Back View" overlays to dictate physical patching orientation,
-          and show redundancy backup pairings as labelled badges — including the red
-          <kbd>BU.&lt;port&gt;</kbd> marker on the last tile of each protected chain.
+          watermarked with "Front View" or "Back View" overlays to dictate physical patching orientation.
+          Every run is named in large text on its <strong>first tile</strong> — the port name on Data
+          Flow, the circuit name on Power Flow — and a protected run carries its backup port's name in
+          <strong>red on its last tile</strong>, where the redundancy cable plugs in. From 1.9 the
+          <strong>whole-canvas</strong> maps carry these names too, exactly like the per-wall maps;
+          before, a canvas export showed small per-tile text instead and no run names at all.
         </li>
         <li>
           <strong>Technical Drawing:</strong> An SVG elevation of the wall with measurements, dimensioned
@@ -1851,9 +1933,20 @@
       </div>
 
       <p>
-        Every shortcut below is available in the wall builder. On macOS, substitute <kbd>Cmd</kbd>
-        wherever <kbd>Ctrl</kbd> is shown — both are accepted.
+        Every shortcut below is available in the wall builder. On a Mac, use <kbd>⌘</kbd> wherever
+        <kbd>Ctrl</kbd> is shown for a <strong>key</strong> — both are accepted, and the app's tooltips show
+        the Mac keys on a Mac.
       </p>
+      <div class="callout note">
+        <span class="callout-icon">🍎</span>
+        <div class="callout-body">
+          <strong>Clicks are different on a Mac</strong>
+          On a Mac, <kbd>Ctrl</kbd> + click is a <strong>right-click</strong>, as in every other Mac app.
+          To add something to a selection, use <kbd>⌘</kbd> + click instead — for tiles, ports, circuits
+          and wall tabs alike. Before 1.9, Ctrl + click did both at once, and in routing mode assigned the
+          tile under the right-click menu.
+        </div>
+      </div>
 
       <div class="callout note">
         <span class="callout-icon">ℹ️</span>
@@ -1879,8 +1972,12 @@
             <td><kbd>Ctrl</kbd> + <kbd>X</kbd></td>
             <td>
               Redo the action you just undid. <span class="badge-pro">Pro</span>
-              <em>Note this is X, not the more common Ctrl+Y or Ctrl+Shift+Z.</em>
+              <em>Note this is X, not the more common Ctrl+Y.</em>
             </td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd><br>(<kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd> on a Mac)</td>
+            <td>Also redo — the Mac's standard redo, and the one its Edit menu shows. <span class="badge-pro">Pro</span></td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> + <kbd>C</kbd></td>
@@ -1920,7 +2017,7 @@
             </td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> + click</td>
+            <td><kbd>Ctrl</kbd> + click<br>(<kbd>⌘</kbd> + click on a Mac)</td>
             <td>
               Add or remove a single tile from the selection, overriding group selection — the way to
               pick one panel out of a group.
@@ -2040,7 +2137,7 @@
             <td>Remove that tile from the active chain.</td>
           </tr>
           <tr>
-            <td>Right-click a tile</td>
+            <td>Right-click a tile<br>(or <kbd>Ctrl</kbd> + click on a Mac)</td>
             <td>
               Open the tile context menu — <kbd>Remove from Chain</kbd>, the Auto Router presets, and
               <kbd>Twofer Circuit</kbd> when routing power.
@@ -2073,11 +2170,11 @@
             <td>Pan horizontally only.</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> + scroll</td>
+            <td><kbd>Ctrl</kbd> + scroll, or pinch on a trackpad</td>
             <td>Zoom in and out around the pointer.</td>
           </tr>
           <tr>
-            <td>Right-click drag</td>
+            <td>Right-click drag<br>(or <kbd>Ctrl</kbd> + drag on a Mac)</td>
             <td>
               Pan the canvas, when nothing is selected. With a selection active, right-click opens the
               context menu instead.
@@ -2114,6 +2211,412 @@
           <tr>
             <td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td>
             <td>Finish a multi-line canvas annotation, where <kbd>Enter</kbd> inserts a line break.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="sc-mac">6.7 Mac Menu Bar</h3>
+      <p>
+        On a Mac, LED Pixel Mapper has the menu bar every Mac app has. (Before 1.9 it had none — which
+        on a Mac also meant <kbd>⌘</kbd>+<kbd>Q</kbd> did nothing and text boxes would not paste.)
+      </p>
+      <table class="shortcut-table">
+        <thead>
+          <tr><th>Shortcut</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><kbd>⌘</kbd> + <kbd>,</kbd></td>
+            <td>Open Settings (Preferences). <strong>LED Pixel Mapper ▸ About</strong> opens the About window.</td>
+          </tr>
+          <tr>
+            <td><kbd>⌘</kbd> + <kbd>Q</kbd></td>
+            <td>Quit. If the project has unsaved changes you are asked to save first.</td>
+          </tr>
+          <tr>
+            <td><kbd>⌘</kbd> + <kbd>W</kbd></td>
+            <td>
+              Close the window — with the same save prompt — and quit. LED Pixel Mapper is one window
+              holding one project, so closing it quits the app, the same as on Windows.
+            </td>
+          </tr>
+          <tr>
+            <td><kbd>⌘</kbd> + <kbd>H</kbd> / <kbd>⌥</kbd><kbd>⌘</kbd><kbd>H</kbd></td>
+            <td>Hide LED Pixel Mapper / hide every other app.</td>
+          </tr>
+          <tr>
+            <td><kbd>⌘</kbd> + <kbd>M</kbd></td>
+            <td>Minimize to the Dock.</td>
+          </tr>
+          <tr>
+            <td><kbd>⌃</kbd><kbd>⌘</kbd><kbd>F</kbd></td>
+            <td>Full screen.</td>
+          </tr>
+          <tr>
+            <td><kbd>⌘</kbd> + <kbd>C</kbd> <kbd>V</kbd> <kbd>X</kbd> <kbd>Z</kbd> <kbd>A</kbd> in a text box</td>
+            <td>
+              Ordinary text editing — pasting a licence key, say. On the canvas the same keys act on the
+              project instead (6.1, 6.2).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <strong>Why there is no View menu</strong>
+          Most Mac apps built this way have a View menu whose <kbd>⌘</kbd>+<kbd>R</kbd> reloads the
+          window. In LED Pixel Mapper <kbd>⌘</kbd>+<kbd>R</kbd> rotates tiles, so the View menu is left out
+          on purpose — a reflex rotate can never reload the app mid-design.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7.0 AI Agents (Agent API) -->
+    <section class="manual-section" id="ai-agents">
+      <div class="section-header-row">
+        <span class="section-badge">7</span>
+        <h2 style="margin-bottom:0;">AI Agents <span class="badge-pro">Pro</span></h2>
+      </div>
+
+      <p>
+        An AI assistant on your computer — Claude, ChatGPT desktop, Codex, Cursor, or a model you run
+        yourself — can build in LED Pixel Mapper for you. Ask it in plain words, for example
+        <em>"Build two walls of ROE Graphite 2.6, 10 wide by 4 high, on an SX40 with four XD boxes, one
+        port per row, 14 tiles per circuit on Socas"</em>, and it places the panels, adds the hardware,
+        routes data and power, checks capacity and produces the exports — in the project you have open,
+        so you watch it happen.
+      </p>
+      <p>
+        It works through the <strong>Agent API</strong>, which uses MCP (the Model Context Protocol), the
+        standard way AI apps plug into other programs. There is nothing to teach the AI: it is handed the
+        list of things LED Pixel Mapper can do, and works out the steps itself.
+      </p>
+      <div class="callout pro">
+        <span class="callout-icon">★</span>
+        <div class="callout-body">
+          <strong>Pro, and off until you switch it on</strong>
+          The Agent API needs a Pro licence and is off by default. While it is off — or without Pro —
+          LED Pixel Mapper does not accept any connection at all.
+        </div>
+      </div>
+
+      <h3 id="ai-enable">7.1 Turning It On</h3>
+      <div class="steps-numbered">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Open Preferences</strong>
+            <span>From the File menu — or on a Mac, <strong>LED Pixel Mapper ▸ Settings…</strong> (<kbd>⌘</kbd>+<kbd>,</kbd>).</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Tick Allow AI agents, then Save</strong>
+            <span>It is in the <strong>AI agents</strong> section at the bottom.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Check the status line</strong>
+            <span>It should read <strong>"Running — agents can connect."</strong> If it says it needs an active Pro licence, activate Pro first (1.1).</span>
+          </div>
+        </div>
+      </div>
+      <p>
+        Untick it at any time and LED Pixel Mapper stops listening straight away.
+      </p>
+
+      <h3 id="ai-connect">7.2 Connecting Your AI App</h3>
+      <p>
+        You do this once for each AI app. Under <strong>Preferences ▸ AI agents</strong>,
+        <strong>Connect an AI app</strong> shows the exact setup for <em>this</em> computer, with the paths
+        already filled in:
+      </p>
+      <div class="steps-numbered">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Pick your AI app from the list</strong>
+            <span>Claude Code · Claude Desktop, Cursor and others · ChatGPT desktop / Codex.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Press Copy</strong>
+            <span>The command or settings shown underneath are copied, ready to paste.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Paste it where that app expects it, then restart the app</strong>
+            <span>See the table below. The line under the Copy button says the same.</span>
+          </div>
+        </div>
+      </div>
+
+      <table class="shortcut-table">
+        <thead>
+          <tr><th>AI app</th><th>Pick</th><th>Where it goes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude Code</strong></td>
+            <td>Claude Code</td>
+            <td>Paste into Terminal (PowerShell on Windows) and press <kbd>Enter</kbd>. It is added for every folder you work in.</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Desktop</strong></td>
+            <td>Claude Desktop, Cursor and others</td>
+            <td>In Claude Desktop, <strong>Settings ▸ Developer ▸ Edit Config</strong>. Paste into that file, save, and restart Claude.</td>
+          </tr>
+          <tr>
+            <td><strong>Cursor</strong>, <strong>LM Studio</strong> and most others</td>
+            <td>Claude Desktop, Cursor and others</td>
+            <td>The app's MCP settings file, usually called <kbd>mcp.json</kbd>. For LM Studio, see 7.3.</td>
+          </tr>
+          <tr>
+            <td><strong>ChatGPT desktop</strong>, <strong>Codex</strong></td>
+            <td>ChatGPT desktop / Codex</td>
+            <td>
+              Add to <kbd>~/.codex/config.toml</kbd> (on Windows <kbd>%USERPROFILE%\.codex\config.toml</kbd>),
+              which the two share, then restart the app.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        If the settings file already has an <kbd>"mcpServers"</kbd> section, add just the
+        <kbd>led-pixel-mapper</kbd> entry inside it rather than a second <kbd>"mcpServers"</kbd>. On a Mac,
+        the Claude Desktop setup looks like this:
+      </p>
+<pre class="config">{
+  "mcpServers": {
+    "led-pixel-mapper": {
+      "command": "/Applications/LED Pixel Mapper.app/Contents/MacOS/LED Pixel Mapper",
+      "args": ["/Applications/LED Pixel Mapper.app/Contents/Resources/mcp/lpm-mcp.mjs"],
+      "env": { "ELECTRON_RUN_AS_NODE": "1" }
+    }
+  }
+}</pre>
+      <p>
+        <strong>Any other AI app</strong> that supports MCP can connect too. It needs three things, all in the
+        setup above: the <strong>command</strong> (the LED Pixel Mapper program), one <strong>argument</strong>
+        (the path to <kbd>lpm-mcp.mjs</kbd>), and the <strong>environment variable</strong>
+        <kbd>ELECTRON_RUN_AS_NODE</kbd> set to <kbd>1</kbd>.
+      </p>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <strong>Nothing to install, nothing to redo</strong>
+          The connection runs on LED Pixel Mapper itself — you do not need Node.js or anything else. And
+          there is nothing to update when LED Pixel Mapper restarts: it creates a new security key each
+          time it starts, and the connection picks it up on its own.
+        </div>
+      </div>
+      <div class="callout note">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <strong>If you move or reinstall LED Pixel Mapper</strong>
+          The setup points at where LED Pixel Mapper is installed. If you move it — on a Mac, install it
+          into <strong>Applications</strong> before connecting — copy the setup from Preferences again.
+        </div>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <strong>Same computer only — so not ChatGPT in a browser</strong>
+          LED Pixel Mapper only accepts connections from programs on the same computer. That is
+          deliberate: nothing on the internet can reach it. AI that runs in a web browser — ChatGPT or
+          Claude on the web, or a phone app — cannot connect; use the desktop app. At the time of writing
+          (December 2026), ChatGPT desktop has an open issue that can stop local tools appearing in its
+          ordinary chats; Codex is not affected.
+        </div>
+      </div>
+
+      <h3 id="ai-local">7.3 Local AI</h3>
+      <p>
+        A model you run on your own computer can drive LED Pixel Mapper too, as long as it runs inside an
+        app that supports MCP. Your project then never leaves your computer.
+      </p>
+      <ul>
+        <li>
+          <strong>LM Studio</strong> supports MCP directly. Pick <strong>Claude Desktop, Cursor and
+          others</strong>, press Copy, and paste into LM Studio's <kbd>mcp.json</kbd> (opened from LM
+          Studio's MCP / plugin settings).
+        </li>
+        <li>
+          <strong>Ollama</strong> runs models but does not connect to tools by itself. Pair it with an app
+          that does — for example <strong>ollmcp</strong> (MCP Client for Ollama), <strong>Goose</strong>
+          or <strong>Open WebUI</strong> — and give that app the command, argument and environment variable
+          from the setup.
+        </li>
+      </ul>
+      <div class="callout note">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <strong>Choosing a model</strong>
+          The model has to support <strong>tool calling</strong> — its description usually says "tools"
+          or "function calling". Size matters too: a real build is dozens of steps in the right order, and
+          very small models tend to lose track part-way. A step a model gets wrong is refused and changes
+          nothing, so a weaker model wastes time rather than damaging your project.
+        </div>
+      </div>
+
+      <h3 id="ai-working">7.4 Working With an Agent</h3>
+      <ul>
+        <li>
+          <strong>Keep LED Pixel Mapper open.</strong> The agent works on the project you have open, on
+          the active canvas, and you watch every change land.
+        </li>
+        <li>
+          <strong>Every step is one undo.</strong> <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd>)
+          takes back anything it did, one step at a time — 400 tiles placed in one go come off in one
+          keystroke. A step that would be invalid is refused and changes nothing.
+        </li>
+        <li>
+          <strong>It sees the same problems you do.</strong> After each change it is told what the app's own
+          checks find — ports over capacity, overlapping tiles, tiles not yet routed or powered — and it can
+          run a full check whenever you ask it to <em>"validate the project"</em> or <em>"check the
+          capacity"</em>.
+        </li>
+        <li>
+          <strong>Your unsaved work is protected.</strong> It will not open another project or start a new
+          one over unsaved changes unless you tell it to discard them.
+        </li>
+        <li>
+          <strong>It saves only where you say.</strong> Projects and exports are written by LED Pixel Mapper
+          itself, to the full paths you give, never over an existing file unless you say so, and never into
+          LED Pixel Mapper's own settings.
+        </li>
+      </ul>
+      <p><strong>Getting good results.</strong> Say what you would tell a colleague:</p>
+      <ul>
+        <li>the panel — brand, model and pitch (<em>ROE Graphite 2.6</em>);</li>
+        <li>the layout — tiles wide by tiles high, and how many walls;</li>
+        <li>the processor and any expanders (<em>an MX40 Pro</em>, <em>an SX40 with four XD boxes</em>);</li>
+        <li>how to route — <em>one port per row</em>, <em>snake from the top-left by rows</em>;</li>
+        <li>power — <em>14 tiles per circuit</em>, <em>on Socas</em>;</li>
+        <li>and what you want out of it — <em>"export the Data and Power Flow maps and the PDF to my Desktop"</em>.</li>
+      </ul>
+      <p>
+        You can also hand it single jobs: <em>"make the canvas 12000 × 3000"</em>, <em>"route Wall 2 across
+        the free ports"</em>, or <em>"which ports are over capacity?"</em>
+      </p>
+
+      <h3 id="ai-tools">7.5 What an Agent Can Do</h3>
+      <table class="shortcut-table">
+        <thead>
+          <tr><th>Area</th><th>What it can do</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Projects</strong></td>
+            <td>Read the open project; start a new one; open and save <kbd>.lpmap</kbd> files; undo and redo.</td>
+          </tr>
+          <tr>
+            <td><strong>Canvases</strong></td>
+            <td>
+              Add canvases and switch between them; <strong>resize</strong> a canvas — tiles keep their
+              positions, exactly as when you resize it yourself, and the agent is told which walls end up past
+              the edge — or size it to fit its tiles; set bit depth and frame rate.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Panels &amp; walls</strong></td>
+            <td>
+              Search the panel library; add a panel type from the library or a custom size; add, rename and
+              delete walls; place blocks of tiles; move, rotate and delete tiles.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Processors &amp; data</strong></td>
+            <td>
+              Search the processor library and add processors; point a port at a wall; route tiles onto a port
+              in a chosen order; clear a port; <strong>auto-route</strong> one port in a snake pattern
+              (stopping at its capacity) or a whole wall across as many ports as it takes.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Power</strong></td>
+            <td>Add circuits, and <strong>Socas</strong> with their six circuits; point a circuit at a wall; route tiles onto it; clear it.</td>
+          </tr>
+          <tr>
+            <td><strong>Checks &amp; output</strong></td>
+            <td>
+              Full validation; load per port and per processor; a <strong>Resolume</strong> preset; and every
+              export — the production CSV, data and circuit label CSVs, pixel maps, the canvas, Data Flow and
+              Power Flow maps (per wall or whole canvas), and the <strong>PDF report</strong>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Not available to an agent yet</strong> — do these yourself: redundancy (the Brompton
+        wizard and processor or port pairing), twofers, processor and circuit groups, renaming ports and
+        circuits, annotations, the Pixel Map Editor, EDID and the Tearing Test.
+      </p>
+
+      <h3 id="ai-security">7.6 Security &amp; Privacy</h3>
+      <ul>
+        <li><strong>Same computer only.</strong> Web pages and other computers cannot connect.</li>
+        <li>
+          <strong>A new security key every start.</strong> It is kept in a file only your user account can
+          read, and never has to be typed into a settings file or a chat.
+        </li>
+        <li><strong>Your licence is checked on every request</strong>, and the switch in Preferences turns it all off at once.</li>
+      </ul>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <strong>Cloud AI sees what the agent reads</strong>
+          When you use a cloud AI — Claude, ChatGPT or Codex — whatever the agent reads from your project
+          (names, layouts, routing) goes to that AI service as part of the conversation, like anything else
+          you type into it. For a confidential project, use a local model (7.3) or leave the Agent API off.
+        </div>
+      </div>
+
+      <h3 id="ai-troubleshooting">7.7 Troubleshooting</h3>
+      <table class="shortcut-table">
+        <thead>
+          <tr><th>What you see</th><th>What to check</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"LED Pixel Mapper is not reachable"</td>
+            <td>
+              LED Pixel Mapper is open, <strong>Allow AI agents</strong> is ticked, and the status line in
+              Preferences says <strong>Running</strong>. It needs an active Pro licence.
+            </td>
+          </tr>
+          <tr>
+            <td>The AI app lists no LED Pixel Mapper tools</td>
+            <td>
+              Restart the AI app after adding the setup, and check it went into the right file. Many apps only
+              look for tools when they start, so open LED Pixel Mapper first. If you moved or reinstalled
+              LED Pixel Mapper, copy the setup again.
+            </td>
+          </tr>
+          <tr>
+            <td>It says the project has unsaved changes</td>
+            <td>It will not replace your work without permission. Save first, or tell it to discard the changes.</td>
+          </tr>
+          <tr>
+            <td>It reports errors or a step is refused</td>
+            <td>
+              Each message says what is wrong and how to fix it — a port over capacity, a panel type that
+              does not exist, a file that is already there. Nothing was changed by the refused step.
+            </td>
+          </tr>
+          <tr>
+            <td>ChatGPT desktop does not show the tools</td>
+            <td>See the note in 7.2 — use Codex, or another AI app, until OpenAI fixes it.</td>
           </tr>
         </tbody>
       </table>
