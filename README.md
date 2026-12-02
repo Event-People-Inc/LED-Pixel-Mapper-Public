@@ -6,13 +6,16 @@ LED Pixel Mapper (LPM) is a comprehensive software solution designed to streamli
 
 ---
 
-## 🚀 What's New in v1.9.0 (AI Agents, a Real Mac App & Cleaner Selection)
+## 🚀 What's New in v1.9.0 (AI Agents, a Real Mac App & a Fresh Look)
 
 * **AI agents can build in LED Pixel Mapper** `Pro` — Ask an AI assistant on your computer — Claude, ChatGPT desktop, Codex, Cursor, or a local model in LM Studio — in plain words, and it places the panels, adds processors and expanders, routes data and power (Socas included), checks capacity, resizes canvases and produces every export, in the project you have open so you watch it build. Every step is **one undo**, and a step that would be invalid is refused and changes nothing. Switch it on in **Preferences ▸ AI agents** — off by default, and while it is off the app accepts no connections at all. **Connect an AI app** gives you the exact setup to copy for your AI app, already filled in for your computer — **nothing to install, not even Node.js**. Only programs on the same computer can connect, so AI in a web browser cannot. See section 7 of the manual.
 * **A proper Mac menu bar** — On a Mac the app had no menu bar, which also meant **⌘Q did nothing**, closing the window left it stuck in the Dock, and **text boxes would not paste** (not even a licence key). It now has the menu every Mac app has — Settings… (⌘,), Hide, **Quit (⌘Q)**, the Edit menu, and Window with **Close (⌘W)** — and closing asks to save, then quits.
 * **Mac clicks work the Mac way** — **Ctrl+click is a right-click** on a Mac, as in every other Mac app; **⌘+click** adds to a selection. Before, Ctrl+click did both at once, and while routing it assigned the tile under the right-click menu. Tooltips name the Mac keys on a Mac, and **⇧⌘Z** (Ctrl+Shift+Z on Windows) now redoes too.
 * **Selecting several ports or circuits behaves normally** — A plain click selects just that one and drops the group (before, a group stayed highlighted until you hit ✕), **Ctrl/⌘+click** adds or removes one, and **Shift+click** takes everything in between, in the order you see on screen.
 * **Recolour a whole selection at once** — With several ports or circuits selected, pick a colour from the selection bar and they all take it, as one undo.
+* **AI agents do more** — besides building, an agent can now split circuits with **twofers** (a twofer on a twofer too), **edit data and power routes** (reorder, reverse, move a whole chain to another output, take tiles off), **name and rename** canvases, walls, processors, ports, circuits and Socas, organise circuits and processors into **folders** — a circuit folder's distro load is reported, with a warning when it is over its rating — and **duplicate walls and canvases**. Start your AI app and LED Pixel Mapper in either order: the tools appear as soon as both are running.
+* **A fresh look** — one matching set of **drawn icons** across the export cards, toolbar, File menu, selection bar and menus, replacing hard-to-read symbols and emoji; the **route you are working on now moves** (its dashes run from the port toward the end of the chain, and a pulse runs along the circuit you are routing) at almost no cost on any size of rig; and a **refreshed start screen** with numbered steps and a summary card that keeps **Create Project** in view.
+* **Place in Position follows your cursor** — choosing Place in Position on an XD or CVT box now lets you put it exactly where you click, instead of dropping a box the size of one panel somewhere you were not looking. Placing it again moves it rather than stacking a copy.
 * **Run names on whole-canvas flow maps** — Canvas-wide Data and Power Flow exports now carry the big run name on each run's first tile and the backup port's name in red on its last, exactly like the per-wall maps. Before, a canvas export had no run names at all.
 
 ### Fixes
@@ -20,6 +23,7 @@ LED Pixel Mapper (LPM) is a comprehensive software solution designed to streamli
 * **Undo could reach into the previous file** — After opening or starting a project, Ctrl+Z could bring back the canvas you had open before, and saving then wrote it over the file you had just opened. Opening or starting a project now clears the undo history.
 * **Licence checks were hardened** — A failed licence check no longer counts as Pro, and a packaged app can no longer be talked into acting as a development build.
 * **Changing a colour did not mark the project unsaved** — so closing without saving lost it. Fixed for single and group recolours.
+* **Mac and Windows from one release** — every release is now built on GitHub for Windows, Apple-silicon Macs and Intel Macs, with the Mac builds signed and notarised by Apple, so Mac users get automatic updates again — Intel Macs included.
 * **Every dialog fits the screen** — Preferences, and fourteen other dialogs from the unsaved-changes prompt to licence activation, could grow taller than a small screen with their buttons cut off. They now scroll within the window.
 
 ---
