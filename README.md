@@ -24,6 +24,9 @@ LED Pixel Mapper (LPM) is a comprehensive software solution designed to streamli
 * **Licence checks were hardened** — A failed licence check no longer counts as Pro, and a packaged app can no longer be talked into acting as a development build.
 * **Changing a colour did not mark the project unsaved** — so closing without saving lost it. Fixed for single and group recolours.
 * **Mac and Windows from one release** — every release is now built on GitHub for Windows, Apple-silicon Macs and Intel Macs, with the Mac builds signed and notarised by Apple, so Mac users get automatic updates again — Intel Macs included.
+* **Expander boxes on the whole-canvas Data Flow Map** — placed XD and CVT boxes showed on each wall's Data Flow Map and in the PDF, but not on the whole-canvas Data Flow Map. They now appear on every Data Flow Map, in all three styles.
+* **Export options were cut off** — in the Export window, most export types lost their last option or two at the bottom on laptop-sized screens. The window now scrolls instead, so every option is reachable.
+* **Mac: Shift + scroll wheel pans sideways** — on a Mac it did nothing, because macOS turns Shift + scroll into a sideways scroll before the app sees it. It now pans left and right, as on Windows.
 * **Every dialog fits the screen** — Preferences, and fourteen other dialogs from the unsaved-changes prompt to licence activation, could grow taller than a small screen with their buttons cut off. They now scroll within the window.
 
 ---
