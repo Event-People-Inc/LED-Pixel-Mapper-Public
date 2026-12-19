@@ -3,410 +3,402 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LED Pixel Mapper — Professional LED Wall Planning Software</title>
-  <meta name="description" content="Plan, map, and document your LED wall builds before a single cable gets run. Built for production techs by production techs." />
-  <meta property="og:title" content="LED Pixel Mapper" />
-  <meta property="og:description" content="Professional LED wall pixel mapping software for production teams." />
+  <title>LED Pixel Mapper — LED Wall Planning for Production Crews</title>
+  <meta name="description" content="Plan, map and document LED wall builds before a single cable gets run — tiles, data routing, power, redundancy and every export your crew needs. Now with AI agents and a native Mac app." />
+  <meta property="og:title" content="LED Pixel Mapper 1.9" />
+  <meta property="og:description" content="LED wall planning for production crews — now with AI agents and a native Mac app." />
   <meta property="og:type" content="website" />
-  <link rel="stylesheet" href="styles.css" />
-  <!-- Drop your favicon here -->
-  <!-- <link rel="icon" href="favicon.ico" /> -->
+  <meta property="og:image" content="screenshots/1.9/hero-routing.jpg" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" href="fonts/BarlowCondensed-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="home.css" />
 </head>
 <body>
 
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
 <!-- ── Navigation ───────────────────────────────────────────────────── -->
-<nav>
-  <a href="#" class="nav-logo">
-    <!-- Replace with: <img src="logo.png" alt="LED Pixel Mapper" /> -->
-    <div class="nav-logo-placeholder">LPM</div>
-    LED Pixel Mapper
+<nav class="nav">
+  <a href="#" class="nav-logo" aria-label="LED Pixel Mapper home">
+    <img src="logo-nav.png" alt="" />
+    <span>LED Pixel Mapper</span>
   </a>
-
   <ul class="nav-links">
-    <li><a href="#how-it-works">How It Works</a></li>
-    <li><a href="#features">Features</a></li>
+    <li><a href="#new">1.9</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="#paperwork">Exports</a></li>
     <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#screenshots">Screenshots</a></li>
     <li><a href="manual.html">Manual</a></li>
-    <li><a href="#request" style="color: var(--accent);">➕ Add Your Tile/Processor</a></li>
   </ul>
-
-  <div class="nav-ctas">
-    <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-secondary btn-sm">Download Free</a>
-    <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-primary btn-sm">Get Pro — $10.99 CAD</a>
-  </div>
+  <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-solid btn-sm">Download</a>
 </nav>
 
 
 <!-- ── Hero ─────────────────────────────────────────────────────────── -->
-<section class="hero">
-  <div class="hero-badge">✦ For LED Production Teams</div>
+<header class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <a href="#new" class="tape">v1.9 — AI agents + native Mac</a>
+      <h1>Map the wall<br />before the truck<br />arrives.</h1>
+      <p class="hero-sub">
+        Tiles, data, power, redundancy and the paperwork your crew works from —
+        planned on a pixel-accurate canvas before a single cable gets run.
+      </p>
+      <div class="ctas">
+        <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-solid btn-lg">Download free</a>
+        <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-line btn-lg">Get Pro — $10.99 CAD</a>
+      </div>
+      <p class="hero-note">Windows · macOS (Apple silicon &amp; Intel) · free tier · one-time price, no subscription</p>
+    </div>
 
-  <h1>
-    Map your LED wall<br />
-    <span>before the truck arrives.</span>
-  </h1>
-
-  <p class="hero-sub">
-    LED Pixel Mapper is a professional desktop app that lets technicians plan,
-    map, and document every LED wall build — tiles, data routing, power circuits,
-    and redundancy — all before a single cable gets run.
-  </p>
-
-  <div class="hero-ctas">
-    <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-primary">
-      ↓ Download Free
-    </a>
-    <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-secondary">
-      Get Pro — $10.99 CAD
-    </a>
+    <figure class="fig badge-fig">
+      <div class="cropbox"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <img src="screenshots/1.9/pixel-map-badge.jpg" class="zoomable" alt="A crop of LED Pixel Mapper's canvas export: the Upstage Center wall's tiles with its centre badge — W 4224 × H 2112, 12M × 6M" />
+      </div>
+      <figcaption><b>FIG. 00</b> Straight from the canvas export — Upstage Center, 288 × ROE Black Pearl BP2</figcaption>
+    </figure>
   </div>
-  <p class="hero-price-note">Windows &amp; Mac · Free tier available · No subscription</p>
 
-  <div class="hero-screenshot">
-    <img src="screenshots/hero.png" alt="LED Pixel Mapper interface showing a multi-wall LED project" />
+  <figure class="fig hero-fig">
+    <div class="cropbox"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+      <img src="screenshots/1.9/hero-routing.jpg" class="zoomable" alt="LED Pixel Mapper routing a 288-tile ROE Black Pearl wall: port 3 of MX40 Upstage 1 is highlighted on the canvas and listed tile by tile in the routing panel" />
+    </div>
+    <figcaption><b>FIG. 01</b> Route mode — Upstage Center, port 3 on MX40 Upstage 1 · 12 tiles · 371,712 px · 56%</figcaption>
+  </figure>
+</header>
+
+
+<!-- ── Spec strip ───────────────────────────────────────────────────── -->
+<section class="spec">
+  <div><b>2,700+</b><span>Tile &amp; processor profiles</span></div>
+  <div><b>13</b><span>Export types, one ZIP</span></div>
+  <div><b>5</b><span>Processor ranges — Brompton Tessera, NovaStar LCT, H Series, COEX, Megapixie HELIOS</span></div>
+  <div><b>EN · FR · ES</b><span>Interface languages</span></div>
+</section>
+
+
+<!-- ── New in 1.9 ───────────────────────────────────────────────────── -->
+<section id="new" class="section">
+  <header class="head">
+    <span class="label">[1.9] What's new</span>
+    <h2>Describe the show.<br />Your AI builds it.</h2>
+    <p>Connect the AI assistant you already use and it builds in LED Pixel Mapper — panels, processors,
+      data, power, folders and exports — in the project you have open, so you watch every step land.</p>
+  </header>
+
+  <div class="agent">
+    <div class="console" role="img" aria-label="An AI agent's prompt and its plan, as a console log">
+      <div class="console-bar"><span>agent ▸ led-pixel-mapper</span><span class="led on"></span></div>
+      <pre><span class="dim"># prompt — from the 1.9 launch video</span>
+<span class="prompt">&gt;</span> Open a project and set a canvas resolution of 17000 by 1920.
+  Build three walls using ROE Graphite full tiles, running in
+  10-bit mode. Use as many Brompton SX40 processors and XD boxes
+  as needed for full redundancy. Wire all data ports
+  top-to-bottom with a five-tile max. For power, use Socapex,
+  two-ferring one circuit per 10 tiles wired top-to-bottom…
+
+<span class="okk">[ OK ]</span> Load LED Pixel Mapper tools and manual notes
+<span class="okk">[ OK ]</span> Open project and set 17000×1920 canvas
+<span class="okk">[ OK ]</span> Build three ROE Graphite walls, 10-bit
+<span class="okk">[ OK ]</span> Add SX40 processors and XD boxes with redundancy
+<span class="okk">[ OK ]</span> Wire data top-to-bottom, 5-tile max
+<span class="okk">[ OK ]</span> Wire Socapex power, 10 tiles per circuit
+<span class="run">[ .. ]</span> Verify layout and report<span class="cursor">▌</span></pre>
+    </div>
+
+    <div class="agent-notes">
+      <ol class="notes">
+        <li><b>Works with the apps you know</b> Claude Code, Claude Desktop, Cursor, LM Studio, ChatGPT desktop
+          and Codex — or any MCP-capable app, including models you run yourself.</li>
+        <li><b>One switch, one paste</b> Preferences ▸ Allow AI agents, pick your app, press Copy. Nothing else to install.</li>
+        <li><b>Stays on your machine</b> Off by default, local connections only, a fresh security key every
+          launch — and every step the agent takes is one Undo away.</li>
+        <li><b>Nothing to teach it</b> The agent is handed everything LED Pixel Mapper can do and works out the
+          steps. Point it at the manual and it gets even better.</li>
+      </ol>
+      <figure class="fig small">
+        <div class="cropbox"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+          <img src="screenshots/1.9/ai-agents-prefs.png" class="zoomable" alt="Preferences: the AI agents section with Allow AI agents ticked, the running status line and the Connect an AI app picker" />
+        </div>
+        <figcaption><b>FIG. 02</b> Preferences ▸ AI agents</figcaption>
+      </figure>
+      <p class="fine">AI agents need a Pro licence.</p>
+    </div>
+  </div>
+
+  <div class="changes">
+    <article>
+      <span class="code">1.9-A</span>
+      <h3>Native Mac app</h3>
+      <p>Signed and notarized for Apple silicon and Intel, with a real Mac menu bar, the shortcuts you expect
+        and automatic updates. Same project files as Windows.</p>
+    </article>
+    <article>
+      <span class="code">1.9-B</span>
+      <h3>Expansion boxes on the canvas</h3>
+      <p>Place Brompton XD and NovaStar CVT boxes on your walls at real size. They carry into the data flow
+        maps, technical drawing and PDF, so the crew knows where each box mounts.</p>
+    </article>
+    <article>
+      <span class="code">1.9-C</span>
+      <h3>Circuit group load %</h3>
+      <p>Give a circuit folder its distro — single or three phase, with a breaker rating — and read the load
+        as a percentage of the max at both system voltages.</p>
+    </article>
+    <article>
+      <span class="code">1.9-D</span>
+      <h3>Polish all over</h3>
+      <p>Refreshed icons and UI, multi-select and align for expander boxes, natural click / Ctrl / Shift
+        selection, multi-file exports in one ZIP and a pile of new shortcuts.</p>
+    </article>
   </div>
 </section>
 
 
-<!-- ── How It Works ──────────────────────────────────────────────────── -->
-<section class="how-it-works" id="how-it-works">
-  <div class="section-header">
-    <p class="section-label">Simple workflow</p>
-    <h2 class="section-title">From blank canvas to production report</h2>
-    <p class="section-sub">
-      Three steps to a fully documented LED wall build your crew can actually work from.
-    </p>
+<!-- ── Workflow ──────────────────────────────────────────────────────── -->
+<section id="workflow" class="section dark">
+  <header class="head">
+    <span class="label">[02] Workflow</span>
+    <h2>Blank canvas to<br />show-ready paperwork.</h2>
+    <p>Every feature exists because someone needed it on a real gig.</p>
+  </header>
+
+  <div class="row">
+    <div class="row-text">
+      <span class="cue">01 / BUILD</span>
+      <h3>Every wall, one project</h3>
+      <p>Pick from 2,700+ tile profiles rebuilt from manufacturer datasheets — or add your own — and drop full
+        blocks onto a pixel-accurate canvas. Mix brands, run several walls side by side, and use coordinate
+        inputs that work as calculators, alignment tools, grouping and locking.</p>
+    </div>
+    <figure class="fig">
+      <div class="cropbox"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <img src="screenshots/1.9/stage-overview.jpg" class="zoomable" alt="A 7680×2160 canvas with an Upstage Center wall of ROE Black Pearl BP2 and two IMAG walls of BP3" />
+      </div>
+      <figcaption><b>FIG. 03</b> 7680 × 2160 canvas — Upstage Center (BP2) + IMAG Left / Right (BP3)</figcaption>
+    </figure>
   </div>
 
-  <div class="steps">
-    <div class="step">
-      <div class="step-number">1</div>
-      <h3>Build Your Wall</h3>
-      <p>
-        Choose from 2,700+ tile profiles or create your own. Place tiles on a
-        pixel-accurate canvas, drop full blocks in seconds, mix brands,
-        and organize everything across multiple walls in one project.
-      </p>
+  <div class="row flip">
+    <div class="row-text">
+      <span class="cue">02 / DATA</span>
+      <h3>Routing with real capacity math</h3>
+      <p>Per-port and whole-device capacity for Brompton, NovaStar, COEX and HELIOS — bit depth and frame rate
+        included — with hard stops before a port overloads. Route with the arrow keys, or right-click a port
+        to auto-fill it in a snake. Processors live in folders; modular chassis open into cards, CVT boxes and ports.</p>
     </div>
+    <figure class="fig">
+      <div class="cropbox"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <img src="screenshots/1.9/data-routing.jpg" class="zoomable" alt="Route mode on the IMAG Left wall: three NovaStar ports snake through 45 tiles, with port 2's chain highlighted and listed in the routing panel" />
+      </div>
+      <figcaption><b>FIG. 04</b> IMAG Left — MX40 IMAG port 2 · 15 tiles · snake</figcaption>
+    </figure>
+  </div>
 
-    <div class="step">
-      <div class="step-number">2</div>
-      <h3>Route Data &amp; Power</h3>
-      <p>
-        Assign processor ports using keyboard arrow-key routing with accurate
-        per-tile capacity enforcement. Map Socapex circuits across multiple
-        walls with live load calculations. Build out redundancy paths — all
-        with automatic chain numbering and hard capacity stops.
-      </p>
+  <div class="row">
+    <div class="row-text">
+      <span class="cue">03 / POWER</span>
+      <h3>Power down to the twofer</h3>
+      <p>Single circuits or full 6-circuit Socapex splays, twofer branching, Edison / PowerCON / True1 tracking,
+        and nestable circuit folders with a live amp budget at 110 V and 208 V. A circuit can span tiles across
+        walls, and the reports find them all.</p>
     </div>
+    <figure class="fig">
+      <div class="cropbox"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <img src="screenshots/1.9/power-circuits.jpg" class="zoomable" alt="Circuit mode: an IMAG circuit split by a twofer is highlighted, with distro folders showing load as a percentage of their rating" />
+      </div>
+      <figcaption><b>FIG. 05</b> Soca IMAG L-1 · 10 tiles · 1 twofer · 1600 W · distros at 60% / 88%</figcaption>
+    </figure>
+  </div>
 
-    <div class="step">
-      <div class="step-number">3</div>
-      <h3>Export Everything</h3>
-      <p>
-        One click generates a full ZIP — pixel maps, data flow diagrams, power
-        flow diagrams, test cards, and PDF production reports. Hand it to
-        your crew and get to work.
-      </p>
+  <div class="row flip">
+    <div class="row-text">
+      <span class="cue">04 / EXPORT</span>
+      <h3>Everything out in one go</h3>
+      <p>Pixel maps, data and power flow maps (dark, light or schematic), technical drawings, test cards, port and
+        circuit labels, CSV and PDF production reports, a byte-accurate EDID, an MP4 tearing test and a Resolume
+        Advanced Output preset — bundled into one ZIP, with a progress bar and ETA.</p>
     </div>
+    <figure class="fig">
+      <div class="cropbox"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <img src="screenshots/1.9/export-dialog.jpg" class="zoomable" alt="The Export dialog with its thirteen export types and the Data Flow Map options: style, view direction and format" />
+      </div>
+      <figcaption><b>FIG. 06</b> Export — 13 types, one ZIP</figcaption>
+    </figure>
+  </div>
+
+  <div class="row">
+    <div class="row-text">
+      <span class="cue">05 / GEAR</span>
+      <h3>The real hardware</h3>
+      <p>Panels appear as cards drawn to their own proportions, and every processor is shown with a drawing of
+        its real front panel. Search by model, range or port count — and if yours is missing, tell us and it
+        goes into the next update.</p>
+    </div>
+    <figure class="fig">
+      <div class="cropbox"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <img src="screenshots/1.9/processor-picker.jpg" class="zoomable" alt="The Add processor picker, each processor shown with a drawing of its real front panel" />
+      </div>
+      <figcaption><b>FIG. 07</b> Add processor — front-panel drawings</figcaption>
+    </figure>
   </div>
 </section>
 
 
-<!-- ── Features ─────────────────────────────────────────────────────── -->
-<section id="features">
-  <div class="section-header">
-    <p class="section-label">Features</p>
-    <h2 class="section-title">Everything you need on show day</h2>
-    <p class="section-sub">
-      Built by people who have run cables in the dark. Every feature exists
-      because someone needed it on a real gig.
-    </p>
+<!-- ── Paperwork ─────────────────────────────────────────────────────── -->
+<section id="paperwork" class="section">
+  <header class="head">
+    <span class="label">[03] Paperwork</span>
+    <h2>What lands in the<br />crew's inbox.</h2>
+    <p>Straight out of LED Pixel Mapper, from the showcase project. Click any sheet for full size.</p>
+  </header>
+
+  <div class="sheets">
+    <figure class="sheet wide">
+      <img src="screenshots/1.9/canvas-export.jpg" class="zoomable" alt="Canvas export: all three walls with their names, resolutions and sizes" />
+      <figcaption><code>Main_Stage_Canvas.png</code><span>Canvas export — every wall named and measured</span></figcaption>
+    </figure>
+    <figure class="sheet">
+      <img src="screenshots/1.9/data-flow-map.jpg" class="zoomable" alt="Data flow map for IMAG Left: three ports snaking through 45 tiles" />
+      <figcaption><code>IMAG_Left_DataFlow.png</code><span>Data flow map</span></figcaption>
+    </figure>
+    <figure class="sheet">
+      <img src="screenshots/1.9/power-flow-map.jpg" class="zoomable" alt="Power flow map for IMAG Left: five Socapex circuits, four of them split by twofers" />
+      <figcaption><code>IMAG_Left_PowerFlow.png</code><span>Power flow map with twofers</span></figcaption>
+    </figure>
+    <figure class="sheet contain">
+      <img src="screenshots/1.9/production-report.jpg" class="zoomable" alt="Four pages of the PDF production report: cover, project totals, distro circuits and equipment list" />
+      <figcaption><code>Production_Report.pdf</code><span>22 pages — totals, gear list, circuits, drawings</span></figcaption>
+    </figure>
+    <figure class="sheet">
+      <img src="screenshots/1.9/data-flow-map-center.jpg" class="zoomable" alt="Data flow map for the 288-tile Upstage Center wall: 24 ports across two MX40 Pro processors" />
+      <figcaption><code>Upstage_Center_DataFlow.png</code><span>288 tiles · 24 ports · 2 × MX40 Pro</span></figcaption>
+    </figure>
   </div>
+</section>
 
-  <div class="features-grid">
 
-    <div class="feature-card">
-      <span class="feature-icon">📦</span>
-      <h3>2,700+ Tile &amp; Processor Library</h3>
-      <p>
-        Pre-built profiles from ROE Visual, Absen, Brompton, Novastar, and
-        every major brand — rebuilt from manufacturer datasheets with
-        corrected pixel dimensions, physical sizes, and power draw. Browse
-        them in a proper picker: panels as cards drawn to their own
-        proportions, and <strong>every processor shown with a drawing of its
-        real front panel</strong>. Save and edit your own custom tiles and
-        processors in a personal library that follows you across every
-        project.
-      </p>
-    </div>
+<!-- ── Pull sheet ───────────────────────────────────────────────────── -->
+<section class="section dark">
+  <header class="head">
+    <span class="label">[04] Pull sheet</span>
+    <h2>Also in the case.</h2>
+  </header>
 
-    <div class="feature-card">
-      <span class="feature-icon">🧩</span>
-      <h3>Modular Processor Support</h3>
-      <p>
-        NovaStar H Series chassis (H2 through H20) with mixed copper/fiber
-        output cards, and the full COEX MX6000 Pro / MX2000 Pro card tree
-        (Card ▸ CVT box ▸ ports) including the 5G solution. Give any card a
-        custom name — it shows up everywhere that card is referenced,
-        including the redundancy planner and PDF report.
-      </p>
-    </div>
-
-    <div class="feature-card">
-      <span class="feature-icon">🏗️</span>
-      <h3>Multi-Wall Projects</h3>
-      <p>
-        Manage every wall at your event in one project file. Use the Breakaway
-        Wall feature to slice a massive layout into individual tabs in one
-        click. Switch walls instantly, with all other walls shown as faded
-        outlines so nothing gets lost.
-      </p>
-    </div>
-
-    <div class="feature-card">
-      <span class="feature-icon">📐</span>
-      <h3>Layout &amp; Alignment Tools</h3>
-      <p>
-        Pixel-perfect coordinate inputs that work as calculators. Smart
-        crossing selection, industry-standard alignment and distribution
-        tools, grouping, tile locking, and bulk numbering in any direction.
-        Rotate a whole selection as a rigid group with a single keystroke.
-      </p>
-    </div>
-
-    <div class="feature-card">
-      <span class="feature-icon">🔌</span>
-      <h3>Accurate Port Capacity &amp; Auto Router</h3>
-      <p>
-        Per-tile capacity math for NovaStar, Brompton, and HELIOS — receiver
-        card class, closed-loop redundancy, 2.5G tiles, all modeled against
-        each manufacturer's published tables. Right-click a port while
-        routing to auto-fill it with a serpentine pattern instead of
-        clicking every tile by hand.
-      </p>
-    </div>
-
-    <div class="feature-card">
-      <span class="feature-icon">⚡</span>
-      <h3>Power Circuit Mapping</h3>
-      <p>
-        Add single circuits or full 6-circuit Socapex bundles, then organize
-        them into named, nestable Circuit Groups with a live amp-budget
-        rollup and dual 110V/208V load bars. A single circuit can span tiles
-        across multiple walls, with Twofer branching and Edison / PowerCON /
-        True1 connector tracking throughout.
-      </p>
-    </div>
-
-    <div class="feature-card">
-      <span class="feature-icon">🛡️</span>
-      <h3>System Redundancy Planner</h3>
-      <p>
-        Click a processor to open it into a drill-down tree — output cards,
-        then CVT boxes, then ports. Drag a whole card or CVT box onto another
-        to back it up in one move, or drag a single port for a one-off
-        failover line. For Brompton rigs, a guided wizard builds closed
-        loops, processor redundancy or mirrored reverse from each model's own
-        rules. Every backup pairing flows straight into the flow maps,
-        technical drawings, and PDF report.
-      </p>
-    </div>
-
-    <div class="feature-card">
-      <span class="feature-icon">📄</span>
-      <h3>Full Export Suite</h3>
-      <p>
-        One-click ZIP packages pixel maps, data and power flow diagrams (Dark,
-        Light, or Schematic style), test cards, CSV and PDF production
-        reports, a byte-accurate EDID binary for media servers, and an MP4
-        tearing-test video to spot frame-sync issues on-site. Export a
-        <strong>Resolume Advanced Output preset</strong> so the map you
-        planned becomes the screen setup, and design how your pixel maps look
-        in the <strong>Pixel Map Editor</strong>. A live progress bar with ETA
-        tracks every export.
-      </p>
-    </div>
-
-    <div class="feature-card">
-      <span class="feature-icon">✈️</span>
-      <h3>Works Fully Offline</h3>
-      <p>
-        No internet required after activation. Auto-updates silently in the
-        background when a new version is available — you decide when to
-        install. Available in English, French, and Spanish. Your project
-        files live on your machine, not a server.
-      </p>
-    </div>
-
-  </div>
+  <table class="pull">
+    <thead><tr><th>QTY</th><th>Item</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Tile &amp; processor library</td><td>ROE, Absen, Brompton, NovaStar and every major brand — corrected pixel and physical sizes and power draw. Save your own to a personal library.</td></tr>
+      <tr><td>1</td><td>Modular processors</td><td>NovaStar H Series with mixed copper / fiber cards, and the full COEX MX6000 Pro / MX2000 Pro card tree including 5G. Name any card and it shows everywhere.</td></tr>
+      <tr><td>1</td><td>Redundancy planner</td><td>Drag a card, CVT box or port onto another to back it up. For Brompton rigs, a wizard builds closed loops, processor redundancy or mirrored reverse.</td></tr>
+      <tr><td>1</td><td>Breakaway walls</td><td>Slice a massive layout into separate wall tabs in one click, and move several walls as a unit.</td></tr>
+      <tr><td>1</td><td>Pixel Map Editor</td><td>Design how your pixel maps look, save the designs, and assign one to each wall.</td></tr>
+      <tr><td>1</td><td>Resolume output</td><td>An Advanced Output preset so the map you planned becomes the screen setup.</td></tr>
+      <tr><td>1</td><td>Tearing test + EDID</td><td>An MP4 tearing test to spot frame-sync issues on site, and a byte-accurate EDID binary for media servers.</td></tr>
+      <tr><td>1</td><td>Offline mode</td><td>No internet after activation. Updates download quietly and install when you say so. Your files stay on your machine.</td></tr>
+    </tbody>
+  </table>
 </section>
 
 
 <!-- ── Pricing ───────────────────────────────────────────────────────── -->
-<section class="pricing" id="pricing">
-  <div class="section-header">
-    <p class="section-label">Pricing</p>
-    <h2 class="section-title">Start free. Go Pro for $10.99 CAD.</h2>
-    <p class="section-sub">
-      Literally pays for itself the first time it saves you from re-running
-      a 300ft etherCON cable.
-    </p>
-  </div>
+<section class="section" id="pricing">
+  <header class="head">
+    <span class="label">[05] Pricing</span>
+    <h2>Start free.<br />Go Pro for $10.99 CAD.</h2>
+    <p>Pays for itself the first time it saves you re-running a 300 ft etherCON.</p>
+  </header>
 
-  <div class="pricing-grid">
-
-    <!-- Free -->
-    <div class="pricing-card">
-      <div>
-        <p class="plan-name">Free</p>
-        <p class="plan-price"><sup>$</sup>0</p>
-        <p class="plan-desc">Forever free. No credit card.</p>
-      </div>
-      <ul class="feature-list">
-        <li><span class="check">✓</span> Up to 2 walls per project</li>
-        <li><span class="check">✓</span> ROE Visual &amp; Absen tiles</li>
-        <li><span class="check">✓</span> MCTRL4K processor</li>
-        <li><span class="check">✓</span> Full canvas builder &amp; routing</li>
-        <li><span class="check">✓</span> PNG pixel maps &amp; flow diagrams</li>
-        <li><span class="check">✓</span> Undo / Redo</li>
-        <li><span class="check">✓</span> Save &amp; load projects</li>
-        <li class="locked"><span class="cross">✕</span> Full tile &amp; processor library</li>
-        <li class="locked"><span class="cross">✕</span> Unlimited walls</li>
-        <li class="locked"><span class="cross">✕</span> 10-bit &amp; 12-bit mode</li>
-        <li class="locked"><span class="cross">✕</span> CSV &amp; PDF production reports</li>
-        <li class="locked"><span class="cross">✕</span> Twofer circuit branching</li>
-        <li class="locked"><span class="cross">✕</span> Custom branding on exports</li>
+  <div class="cases">
+    <div class="case">
+      <div class="case-label"><span>FREE</span><span>NO CREDIT CARD</span></div>
+      <p class="price">$0</p>
+      <ul class="list">
+        <li>Up to 2 walls per project</li>
+        <li>ROE Visual &amp; Absen tiles</li>
+        <li>MCTRL4K processor</li>
+        <li>Full canvas builder &amp; routing</li>
+        <li>PNG pixel maps &amp; flow diagrams</li>
+        <li>Undo / Redo</li>
+        <li>Save &amp; load projects</li>
+        <li class="off">Full tile &amp; processor library</li>
+        <li class="off">Unlimited walls</li>
+        <li class="off">10-bit &amp; 12-bit mode</li>
+        <li class="off">CSV &amp; PDF production reports</li>
+        <li class="off">Twofer circuit branching</li>
+        <li class="off">Custom branding on exports</li>
+        <li class="off">AI agents</li>
       </ul>
-      <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-secondary" style="text-align:center; justify-content:center;">
-        Download Free
-      </a>
+      <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-line btn-block">Download free</a>
     </div>
 
-    <!-- Pro -->
-    <div class="pricing-card pro">
-      <div>
-        <span class="plan-badge">⚡ Pro</span>
-        <p class="plan-name">Pro</p>
-        <p class="plan-price"><sup>$</sup>8<span>.99 CAD</span></p>
-        <p class="plan-desc">One-time purchase. 2 machine activations.</p>
-      </div>
-      <ul class="feature-list">
-        <li><span class="check">✓</span> Everything in Free</li>
-        <li><span class="check">✓</span> Full tile library — all brands</li>
-        <li><span class="check">✓</span> Full processor library</li>
-        <li><span class="check">✓</span> Unlimited walls per project</li>
-        <li><span class="check">✓</span> 10-bit &amp; 12-bit color depth modes</li>
-        <li><span class="check">✓</span> CSV production report export</li>
-        <li><span class="check">✓</span> PDF production report export</li>
-        <li><span class="check">✓</span> Twofer circuit (Y-split power routing)</li>
-        <li><span class="check">✓</span> Custom branding on all exports</li>
-        <li><span class="check">✓</span> Works fully offline</li>
+    <div class="case pro">
+      <div class="case-label"><span>PRO</span><span>ONE-TIME · 2 MACHINES</span></div>
+      <p class="price">$10.99 <small>CAD</small></p>
+      <ul class="list">
+        <li>Everything in Free</li>
+        <li>Full tile library — all brands</li>
+        <li>Full processor library</li>
+        <li>Unlimited walls per project</li>
+        <li>10-bit &amp; 12-bit colour depth</li>
+        <li>CSV &amp; PDF production reports</li>
+        <li>Twofer circuits (Y-split power)</li>
+        <li>Custom branding on all exports</li>
+        <li><b>AI agents</b> — let your AI app build for you</li>
+        <li>Works fully offline</li>
       </ul>
-      <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-primary" style="text-align:center; justify-content:center;">
-        Get Pro — $10.99 CAD →
-      </a>
+      <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-solid btn-block">Get Pro — $10.99 CAD</a>
     </div>
-
   </div>
 </section>
 
 
-<!-- ── Screenshots ───────────────────────────────────────────────────── -->
-<section id="screenshots">
-  <div class="section-header">
-    <p class="section-label">In action</p>
-    <h2 class="section-title">See it for yourself</h2>
-    <p class="section-sub">
-      Everything is visual. If you can draw it on a whiteboard, you can build it in LPM.
-    </p>
-  </div>
-
-  <div class="screenshots-grid">
-
-    <div class="screenshot-card">
-      <img src="screenshots/canvas.png" alt="Canvas with LED tiles placed" />
-      <p class="screenshot-caption">🏗️ Pixel-accurate tile canvas with multi-wall support</p>
-    </div>
-
-    <div class="screenshot-card">
-      <img src="screenshots/data-flow.png" alt="Data port routing view" />
-      <p class="screenshot-caption">🔌 Data port routing with keyboard navigation &amp; auto chain numbering</p>
-    </div>
-
-    <div class="screenshot-card">
-      <img src="screenshots/export.png" alt="PDF production report export" />
-      <p class="screenshot-caption">📄 Full PDF &amp; CSV production report export</p>
-    </div>
-
-  </div>
+<!-- ── Request ──────────────────────────────────────────────────────── -->
+<section id="request" class="section dark request">
+  <span class="tape">Missing gear?</span>
+  <h2>Your tile or processor isn't listed?</h2>
+  <p>Tell us and it goes into the next update — every tile and processor submitted gets added.</p>
+  <a href="https://forms.gle/PqAkvjH328bEomVw9" target="_blank" rel="noopener" class="btn btn-solid btn-lg">Submit your tile or processor</a>
 </section>
 
 
-<!-- ── CTA Banner ────────────────────────────────────────────────────── -->
-<section class="cta-banner">
-  <p class="section-label" style="text-align:center;">Ready to ship?</p>
-  <h2>Stop guessing. Start mapping.</h2>
-  <p>Download free and have your first wall built in under 10 minutes.</p>
-  <div class="hero-ctas">
-    <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-primary">
-      ↓ Download Free
-    </a>
-    <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper" class="btn btn-secondary">
-      Get Pro — $10.99 CAD
-    </a>
+<!-- ── Footer: title block ──────────────────────────────────────────── -->
+<footer class="titleblock">
+  <div class="tb-cell tb-logo"><img src="logo-large.png" alt="LED Pixel Mapper" /></div>
+  <div class="tb-cell"><span>Project</span><b>LED Pixel Mapper</b></div>
+  <div class="tb-cell"><span>Drawn by</span><b>Event People Inc.</b></div>
+  <div class="tb-cell"><span>Rev</span><b>1.9</b></div>
+  <div class="tb-cell"><span>Sheet</span><b>1 of 1</b></div>
+  <div class="tb-cell tb-links">
+    <span>Links</span>
+    <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper">Download</a>
+    <a href="https://eventpeople.gumroad.com/l/LEDPixelMapper">Get Pro</a>
+    <a href="manual.html">Manual</a>
+    <a href="mailto:kris.siwak@eventpeople.ca">Support</a>
   </div>
-</section>
-
-
-<!-- ── Request Section ──────────────────────────────────────────────── -->
-<section id="request" style="background: var(--bg-panel); border-top: 1px solid var(--border); text-align: center;">
-  <p class="section-label">Community Driven</p>
-  <h2 class="section-title">Missing your tile or processor?</h2>
-  <p style="max-width: 520px; margin: 0 auto 16px; font-size: 17px; line-height: 1.7; color: var(--text-secondary);">
-    The library grows with every submission. If your hardware isn't listed yet,
-    let us know and we'll add it in the next update.
-  </p>
-  <p style="max-width: 520px; margin: 0 auto 36px; font-size: 13px; color: var(--text-muted);">
-    Every tile and processor submitted gets added — no exceptions.
-  </p>
-  <a href="https://forms.gle/PqAkvjH328bEomVw9" target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 16px; padding: 14px 32px;">
-    📋 Submit Your Tile or Processor
-  </a>
-</section>
-
-
-<!-- ── Footer ────────────────────────────────────────────────────────── -->
-<footer>
-  <div class="footer-left">
-    <div class="nav-logo-placeholder">LPM</div>
-    <div>
-      <p class="footer-brand">LED Pixel Mapper</p>
-      <p class="footer-copy">© 2026 Event People Inc. All rights reserved.</p>
+  <div class="tb-cell tb-copy">
+    <span>© 2026 Event People Inc. All rights reserved.</span>
+    <div class="social">
+      <a href="https://github.com/Event-People-Inc/LED-Pixel-Mapper-Public" target="_blank" rel="noopener" aria-label="LED Pixel Mapper on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <a href="https://www.instagram.com/ledpixelmapper/" target="_blank" rel="noopener" aria-label="LED Pixel Mapper on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.79-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg><span>Instagram</span></a>
+      <a href="https://www.facebook.com/profile.php?id=61570662142807" target="_blank" rel="noopener" aria-label="LED Pixel Mapper on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07Z"/></svg><span>Facebook</span></a>
     </div>
   </div>
-
-  <ul class="footer-links">
-    <li><a href="https://eventpeople.gumroad.com/l/LEDPixelMapper">Download</a></li>
-    <li><a href="https://eventpeople.gumroad.com/l/LEDPixelMapper">Get Pro</a></li>
-    <li><a href="manual.html">Manual</a></li>
-    <li><a href="mailto:kris.siwak@eventpeople.ca">Support</a></li>
-  </ul>
 </footer>
 
-<!-- ── Lightbox ───────────────────────────────────────────────────────────── -->
+
+<!-- ── Lightbox ──────────────────────────────────────────────────────── -->
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
   <button id="lightbox-close" aria-label="Close">✕</button>
   <img id="lightbox-img" src="" alt="" />
 </div>
 
 <script>
-  const lightbox     = document.getElementById('lightbox');
-  const lightboxImg  = document.getElementById('lightbox-img');
-  const lightboxClose = document.getElementById('lightbox-close');
-
-  document.querySelectorAll('.screenshot-card img').forEach((img) => {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('img.zoomable').forEach((img) => {
     img.addEventListener('click', () => {
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
@@ -414,14 +406,12 @@
       document.body.style.overflow = 'hidden';
     });
   });
-
   function closeLightbox() {
     lightbox.classList.remove('open');
     document.body.style.overflow = '';
     lightboxImg.src = '';
   }
-
-  lightboxClose.addEventListener('click', closeLightbox);
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox || e.target === lightboxImg) closeLightbox(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 </script>
