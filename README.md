@@ -6,6 +6,20 @@ LED Pixel Mapper (LPM) is a comprehensive software solution designed to streamli
 
 ---
 
+## 🚀 What's New in v1.9.1 (Right Sizes & Right Counts)
+
+* **New processor drawings** — all 46 models in the **Add processor** picker are redrawn in true proportions, from 1U strips to the full-height H20, and stay sharp on any screen.
+
+### Fixes
+
+* **Panels lost their real size** — a panel picked on the **start screen**, or swapped in with **Replace Panel**, was added without its physical size, so the app guessed it from the pitch. For more than 550 library panels that guess was over 10% off: an Absen A2PRO was drawn 336 mm wide instead of 500 mm, on technical drawings and size labels too. **Older projects repair themselves when opened**, so sizes on an older project's drawings can change to the correct ones. A size you typed yourself is never changed.
+* **Several processors added at once were counted as different models** — three MX40 Pros could show in the PDF and CSV as three models of one each. They now read **MX40 Pro × 3**, and saved projects repair themselves when opened. The same went for a processor given its own name while adding it. If a processor added that way still reads wrong, use **Replace Processor**.
+* **Processors added on the start screen were incomplete** — an H Series had no card slots, a VX Pro did not offer Free Topology, and an MX40 Pro with four CVT boxes had 20 ports instead of 40. They are now the same as the ones added in the builder. Remove and add again any that are missing something.
+* **Decimals were rounded away** — a custom panel with a 3.9 mm pitch was saved as 4 mm, which gave it the wrong pixel count. Decimal fields now keep up to three decimals. **A custom panel saved with a rounded pitch needs its pitch typed again.**
+* **The Pro message was hidden** — in the free version, clicking a locked export seemed to do nothing, because the message opened behind the Export page.
+
+---
+
 ## 🚀 What's New in v1.9.0 (AI Agents, a Real Mac App & a Fresh Look)
 
 * **AI agents can build in LED Pixel Mapper** `Pro` — Ask an AI assistant on your computer — Claude, ChatGPT desktop, Codex, Cursor, or a local model in LM Studio — in plain words, and it places the panels, adds processors and expanders, routes data and power (Socas included), checks capacity, resizes canvases and produces every export, in the project you have open so you watch it build. Every step is **one undo**, and a step that would be invalid is refused and changes nothing. Switch it on in **Preferences ▸ AI agents** — off by default, and while it is off the app accepts no connections at all. **Connect an AI app** gives you the exact setup to copy for your AI app, already filled in for your computer — **nothing to install, not even Node.js**. Only programs on the same computer can connect, so AI in a web browser cannot. See section 7 of the manual.

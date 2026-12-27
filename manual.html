@@ -370,7 +370,7 @@
   <p class="section-label" style="text-align:center;">Documentation</p>
   <h1 style="font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 12px;">Comprehensive Technical Reference Manual</h1>
   <p style="max-width: 560px; margin: 0 auto; font-size: 16px; color: var(--text-secondary);">
-    Version 1.9.0 — Step-by-step instructions for setup, data routing, power distribution, redundancy, and exports.
+    Version 1.9.1 — Step-by-step instructions for setup, data routing, power distribution, redundancy, and exports.
   </p>
 </div>
 
@@ -591,15 +591,16 @@
           Each card draws the panel's <strong>own proportions to scale against the others on screen</strong>,
           so a 500 × 1000 reads as twice the height of a 500 × 500 without you comparing numbers. For
           proprietary or unlisted hardware, <kbd>Add Custom</kbd> still takes the name, pixel width and
-          height, physical size, and maximum power draw by hand.
+          height, physical size, and maximum power draw by hand. Decimals are kept, so a 3.9&nbsp;mm pitch or a
+          337.5&nbsp;mm cabinet is stored exactly as you type it.
         </li>
         <li>
           <strong>Adding Processors:</strong> <kbd>Add</kbd> on the <em>Processors</em> header opens a
           picker window. Search matches <strong>model, range or port count</strong> — "MX40", "tessera"
           and "20 ports" all find hardware — ranges run down the side with counts, and
           <strong>every model is shown with a drawing of its real front panel</strong>, so you can pick
-          out the box you have in the rack instead of working from model numbers. All 45 models are
-          drawn: the NovaStar MCTRL / MSD / NovaPro, VX and VX Pro ranges, the COEX MX controllers, the
+          out the box you have in the rack instead of working from model numbers. All 46 models are
+          drawn, in their true proportions: the NovaStar MCTRL / MSD / NovaPro, VX and VX Pro ranges, the COEX MX controllers, the
           H Series, Brompton Tessera, and Megapixel HELIOS. Your saved <em>My Processors</em> get their
           own section, and building one by hand is one click.
           <br><br>
@@ -615,6 +616,7 @@
           batch is a single <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Leaving the amount at 1 behaves exactly
           as it always has — the name is used as typed, with no number appended. For a modular
           model the XD box or card configuration you choose is applied to every one in the batch.
+          The number goes on the name only: the reports still count them as 3 × MX40 Pro.
         </li>
         <li>
           <strong>5G processors:</strong> the COEX <strong>MX (5G)</strong> chassis and the
@@ -649,6 +651,18 @@
           time from the library list.
         </li>
       </ul>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <strong>Projects made before 1.9.1</strong>
+          Panels picked on the start screen or swapped in with Replace Panel could be saved without their real
+          size. They repair themselves when you open the project, so sizes on its drawings can change to the
+          correct ones. Two things need a look by hand: a <em>custom</em> panel whose pitch was rounded (3.9
+          saved as 4) needs its pitch typed again, and a processor that is missing its card slots or CVT ports
+          needs to be added again.
+        </div>
+      </div>
 
       <div class="callout note">
         <span class="callout-icon">ℹ️</span>
